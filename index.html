@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedProHub - دورة الذكاء الاصطناعي في الطب</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #4caf50;
+            --light: #f8f9fa;
+            --dark: #202124;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+        .login-container {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .login-box {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 35px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .login-title {
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .input-group {
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+        button {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(26, 115, 232, 0.3);
+        }
+        .content {
+            display: none;
+            padding: 30px;
+        }
+        .course-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .course-title {
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .units-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .unit-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+        .unit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .unit-header {
+            background: linear-gradient(90deg, #e8f4ff 0%, #d1e7ff 100%);
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .unit-title {
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        .unit-content {
+            padding: 20px;
+        }
+        .section-title {
+            color: var(--dark);
+            margin: 10px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .resources {
+            margin-top: 15px;
+        }
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .resource-icon {
+            margin-left: 10px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        .exam-section {
+            background: linear-gradient(90deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid #c5e1a5;
+        }
+        .exam-title {
+            color: #2e7d32;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 30px;
+            background-color: #f5f9ff;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .contact-card {
+            text-align: center;
+            min-width: 250px;
+        }
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(90deg, #25D366 0%, #128C7E 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(37, 211, 102, 0.3);
+        }
+        .email-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+        .email-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--dark);
+            color: white;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 20px;
+            }
+            .login-box {
+                padding: 25px;
+            }
+            .contact-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MedProHub</div>
+            <div class="subtitle">الخدمات المهنية في المجال الصحي</div>
+        </header>
+        
+        <div class="login-container" id="loginSection">
+            <div class="login-box">
+                <h2 class="login-title">الدخول إلى منصة الدورة التدريبية</h2>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور الخاصة بك" required>
+                </div>
+                <button onclick="login()">الدخول إلى المحتوى</button>
+            </div>
+        </div>
+        
+        <div class="content" id="courseContent">
+            <div class="course-header">
+                <h1 class="course-title">دورة الذكاء الاصطناعي في الطب: من النظرية إلى التطبيق</h1>
+                <p>الكورس الأول في الوطن العربي في مجال الذكاء الاصطناعي الطبي</p>
+            </div>
+            
+            <div class="units-container">
+                <!-- Unit 1 -->
+                <div class="unit-card">
+                    <div class="unit-header">
+                        <h3 class="unit-title">الوحدة الأولى: مقدمة الذكاء الاصطناعي</h3>
+                    </div>
+                    <div class="unit-content">
+                        <h4 class="section-title">المواد التعليمية:</h4>
+                        <div class="resources">
+                            <div class="resource-item">
+                                <span class="resource-icon">📄</span>
+                                <span>ملف PDF (35 صفحة)</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🎧</span>
+                                <span>ملفات صوتية (4 ملفات)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Unit 2 -->
+                <div class="unit-card">
+                    <div class="unit-header">
+                        <h3 class="unit-title">الوحدة الثانية: التعلم الآلي في الطب</h3>
+                    </div>
+                    <div class="unit-content">
+                        <h4 class="section-title">المواد التعليمية:</h4>
+                        <div class="resources">
+                            <div class="resource-item">
+                                <span class="resource-icon">📄</span>
+                                <span>ملف PDF (42 صفحة)</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🎧</span>
+                                <span>ملفات صوتية (6 ملفات)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Repeat for other units (3-8) with appropriate content -->
+                
+                <!-- Unit 8 -->
+                <div class="unit-card">
+                    <div class="unit-header">
+                        <h3 class="unit-title">الوحدة الثامنة: الأخلاقيات والتحديات</h3>
+                    </div>
+                    <div class="unit-content">
+                        <h4 class="section-title">المواد التعليمية:</h4>
+                        <div class="resources">
+                            <div class="resource-item">
+                                <span class="resource-icon">📄</span>
+                                <span>ملف PDF (28 صفحة)</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🎧</span>
+                                <span>ملفات صوتية (3 ملفات)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exam-section">
+                <h2 class="exam-title">الامتحان النهائي</h2>
+                <p>بعد إكمال جميع الوحدات، يمكنك الآن الدخول إلى الامتحان النهائي</p>
+                <a href="https://forms.google.com/your-exam-link" target="_blank" class="whatsapp-btn">
+                    ابدأ الامتحان الآن
+                </a>
+            </div>
+            
+            <div class="contact-section">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>تواصل عبر الواتساب</h3>
+                    <p>للحصول على الكتالوج والدعم الفني</p>
+                    <a href="https://wa.me/249906933335" target="_blank" class="whatsapp-btn">
+                        WhatsApp: +249906933335
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>للاستفسارات والدعم الأكاديمي</p>
+                    <a href="mailto:medprohub.mph@gmail.com" class="email-link">
+                        medprohub.mph@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 MedProHub. جميع الحقوق محفوظة</p>
+            <p>الذكاء الاصطناعي في الطب - من النظرية إلى التطبيق</p>
+        </footer>
+    </div>
+
+    <script>
+        // Password configuration (In real implementation, use server-side authentication)
+        const validPasswords = ["trainee123", "medai2025", "prohubpass"];
+        
+        function login() {
+            const passwordInput = document.getElementById('password').value;
+            
+            if (validPasswords.includes(passwordInput)) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('courseContent').style.display = 'block';
+            } else {
+                alert("كلمة المرور غير صحيحة. الرجاء المحاولة مرة أخرى.");
+            }
+        }
+        
+        // Enter key login
+        document.getElementById('password').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
